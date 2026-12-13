@@ -1,7 +1,8 @@
 name: Release
 
-# Pushing a v<version> tag publishes that version: to npm, with provenance, through npm's
-# trusted publishing (no token), and as a GitHub release with notes from CHANGELOG.md.
+# Pushing a v<version> tag publishes that version as a GitHub release, with notes from
+# CHANGELOG.md and the package's tarball attached, and, once the repository variable
+# NPM_PUBLISH is "true", to npm with provenance through npm's trusted publishing (no token).
 # docs/RELEASING.md has the steps and the one-time npm setup.
 
 on:
@@ -36,11 +37,15 @@ jobs:
         run: scripts/release-notes.sh "${{ steps.version.outputs.version }}" > "$RUNNER_TEMP/notes.md"
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - name: Pack
+        run: pnpm pack --pack-destination "$RUNNER_TEMP"
       # Trusted publishing needs npm 11.5.1 or later.
-      - run: npm install -g npm@^11.5.1
+      - if: vars.NPM_PUBLISH == 'true'
+        run: npm install -g npm@^11.5.1
       - name: Publish to npm
-        run: npm publish --provenance --access public --ignore-scripts
+        if: vars.NPM_PUBLISH == 'true'
+        run: npm publish "$RUNNER_TEMP/enshrouded-save-${{ steps.version.outputs.version }}.tgz" --provenance --access public --ignore-scripts
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "enshrouded-save ${{ steps.version.outputs.version }}" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/enshrouded-save-${{ steps.version.outputs.version }}.tgz" --title "enshrouded-save ${{ steps.version.outputs.version }}" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag

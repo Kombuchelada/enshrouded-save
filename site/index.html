@@ -43,8 +43,7 @@
         "runtimePlatform": "Node.js 24 or later",
         "license": "https://opensource.org/licenses/MIT",
         "image": "https://kombuchelada.github.io/enshrouded-save/images/social-preview.png",
-        "isAccessibleForFree": true,
-        "sameAs": ["https://www.npmjs.com/package/enshrouded-save"]
+        "isAccessibleForFree": true
       }
     </script>
     <script type="application/ld+json">
@@ -123,8 +122,9 @@
           <div>
             <p class="lead">A library and a command line tool for <code>world0.ksd</code>, the file an Enshrouded dedicated server keeps its world in: its Flame Altars, the villagers you've rescued, every object players placed, and the building blocks they built.</p>
             <div class="install" id="install">
-              <pre><code><span class="prompt">$</span> npx enshrouded-save world0.ksd</code></pre>
-              <p>Node 24 or later. No other dependencies. Or <code>npm install enshrouded-save</code> for the library.</p>
+              <pre><code><span class="prompt">$</span> npm install -g enshrouded-save-0.1.0.tgz
+<span class="prompt">$</span> enshrouded-save world0.ksd</code></pre>
+              <p>Node 24 or later, nothing else. It isn't on npm yet: download the package from the <a href="https://github.com/Kombuchelada/enshrouded-save/releases/latest">latest release</a> first. <code>npm install</code> it in a project for the library.</p>
             </div>
           </div>
           <!-- The session is filled in from assets/cli-session.txt by scripts/build-site.ts. -->
@@ -194,7 +194,7 @@ world.placed;    // { total: 1736, items: [{ name, group, count }, …] }</code>
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>enshrouded-save is MIT-licensed. Source, issues and releases on <a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a>; the package on <a href="https://www.npmjs.com/package/enshrouded-save">npm</a>. It powers <a href="https://github.com/Kombuchelada/altarwatch">Altarwatch</a>, a status page for Enshrouded servers.</p>
+        <p>enshrouded-save is MIT-licensed. Source, issues and releases, with the package, on <a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a>. It powers <a href="https://github.com/Kombuchelada/altarwatch">Altarwatch</a>, a status page for Enshrouded servers.</p>
         <p>Enshrouded is a trademark of Keen Games GmbH. This project is not made or endorsed by Keen Games.</p>
       </div>
     </footer>

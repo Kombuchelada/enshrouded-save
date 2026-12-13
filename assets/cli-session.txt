@@ -1,4 +1,4 @@
-$ npx enshrouded-save world0.ksd
+$ enshrouded-save world0.ksd
 Long Night, 37 days 17 hours old
 15 Flame Altars: 2 at 160 m, 2 at 120 m, 11 at 40 m
 17 villagers rescued
@@ -11,7 +11,7 @@ Most placed
    53  Large Iron Window Frame
    42  Fine Stone Fence
 
-$ npx enshrouded-save built backups/2026-12-07_00-00-02-world0.zip world0.ksd
+$ enshrouded-save built backups/2026-12-07_00-00-02-world0.zip world0.ksd
 +5,956 building blocks between 2026-12-07_00-00-02-world0.zip and world0.ksd (added less taken down)
 
   +12,249  Half-Timbered Block

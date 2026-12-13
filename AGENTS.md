@@ -79,5 +79,5 @@ parameter properties), and relative imports name the `.ts` file.
 ## Releasing
 
 A user-visible change adds a line under `## [Unreleased]` in `CHANGELOG.md`. To release, follow
-[docs/RELEASING.md](docs/RELEASING.md). Pushing a `v*` tag publishes to npm, so push one only
+[docs/RELEASING.md](docs/RELEASING.md). Pushing a `v*` tag publishes a release, so push one only
 when the maintainer asks.

@@ -6,9 +6,10 @@ tag. Pushing the tag runs `.github/workflows/release.yml`, which:
 1. checks that the tag matches `package.json`'s version;
 2. takes the release notes from `CHANGELOG.md` (`scripts/release-notes.sh`), and stops if the
    version has no section there;
-3. runs `pnpm check`;
-4. publishes the package to npm with provenance, through npm's trusted publishing;
-5. makes the GitHub release with those notes.
+3. runs `pnpm check` and packs the package;
+4. publishes it to npm with provenance, through npm's trusted publishing, when the repository
+   variable `NPM_PUBLISH` is `true` (it isn't yet: the package isn't on npm);
+5. makes the GitHub release with those notes and the packed tarball attached.
 
 ## Steps
 
@@ -26,9 +27,10 @@ tag. Pushing the tag runs `.github/workflows/release.yml`, which:
    git tag v<version> && git push origin v<version>
    ```
 
-6. Watch the Release run. When it's done, the version is on
-   [npm](https://www.npmjs.com/package/enshrouded-save) with a provenance badge, and on the
-   [Releases](https://github.com/Kombuchelada/enshrouded-save/releases) page.
+6. Watch the Release run. When it's done, the version is on the
+   [Releases](https://github.com/Kombuchelada/enshrouded-save/releases) page with its tarball,
+   and, with npm publishing on, on [npm](https://www.npmjs.com/package/enshrouded-save) with a
+   provenance badge.
 
 ## One-time setup: npm trusted publishing
 
@@ -44,8 +46,11 @@ npm trust github enshrouded-save --repo Kombuchelada/enshrouded-save --file rele
 repository and workflow file). With it set, consider also turning on "Require two-factor
 authentication and disallow tokens" there, so only the workflow can publish.
 
-The first version, 0.1.0, was published by hand with `npm publish` from a clean checkout of
-its tag, since trust can only be set on a package that exists.
+Trust can only be set on a package that exists, so the first npm version is published by hand
+(`npm publish` of the release's tarball), then trust is set, then the repository variable
+turns the workflow's step on: `gh variable set NPM_PUBLISH --body true`. Until then, releases
+ship only on GitHub, and the README installs from the tarball's address; switch it back to
+`npm install enshrouded-save` then.
 
 ## The names table
 

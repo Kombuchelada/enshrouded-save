@@ -22,4 +22,4 @@ if [[ -z "$section" ]]; then
 fi
 
 printf '%s\n' "$section"
-printf '\n## Install\n\nNeeds Node 24 or later.\n\n```sh\nnpm install enshrouded-save@%s       # the library\nnpx enshrouded-save@%s world0.ksd   # the command, without installing\n```\n' "$version" "$version"
+printf '\n## Install\n\nNeeds Node 24 or later. Download **enshrouded-save-%s.tgz** below, then:\n\n```sh\nnpm install -g enshrouded-save-%s.tgz   # the command\nnpm install enshrouded-save-%s.tgz      # or the library, in a project\n```\n\nOr install straight from its address: https://github.com/Kombuchelada/enshrouded-save/releases/download/v%s/enshrouded-save-%s.tgz\n' "$version" "$version" "$version" "$version" "$version"

@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Kombuchelada/enshrouded-save/actions/workflows/ci.yml"><img src="https://github.com/Kombuchelada/enshrouded-save/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
-  <a href="https://www.npmjs.com/package/enshrouded-save"><img src="https://img.shields.io/npm/v/enshrouded-save" alt="npm version"></a>
+  <a href="https://github.com/Kombuchelada/enshrouded-save/releases/latest"><img src="https://img.shields.io/github/v/release/Kombuchelada/enshrouded-save" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Kombuchelada/enshrouded-save" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/node-24%2B-blue" alt="Node 24 or later">
 </p>
@@ -50,10 +50,13 @@ It reads; it never writes a save.
 
 Needs Node 24 or later, which has zstd built in. No other dependencies.
 
+It isn't on npm yet. Until it is, each [release](https://github.com/Kombuchelada/enshrouded-save/releases) carries the package as a tarball, which npm and pnpm install from its address:
+
 ```sh
-npx enshrouded-save world0.ksd     # run it without installing
-npm install -g enshrouded-save     # or install the command
-npm install enshrouded-save        # or use it as a library
+TGZ=https://github.com/Kombuchelada/enshrouded-save/releases/download/v0.1.0/enshrouded-save-0.1.0.tgz
+npx --package "$TGZ" enshrouded-save world0.ksd   # run it without installing
+npm install -g "$TGZ"                             # or install the command
+npm install "$TGZ"                                # or use it as a library
 ```
 
 ## The command line
@@ -197,8 +200,9 @@ how.
 
 ### Releases
 
-Pushing a `v<version>` tag runs the Release workflow: it checks the package, publishes it to npm
-with provenance, and makes the GitHub release with notes from [CHANGELOG.md](CHANGELOG.md). See
+Pushing a `v<version>` tag runs the Release workflow: it checks the package and makes the GitHub
+release, with notes from [CHANGELOG.md](CHANGELOG.md) and the package's tarball attached. Once
+npm publishing is switched on, the same run publishes it to npm with provenance. See
 [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Not affiliated
