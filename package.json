@@ -1,0 +1,60 @@
+{
+  "name": "enshrouded-save",
+  "version": "0.1.0",
+  "description": "Read Enshrouded world saves (world0.ksd): Flame Altars, villagers, placed objects and building blocks.",
+  "keywords": [
+    "enshrouded",
+    "save",
+    "savegame",
+    "ksd",
+    "voxel",
+    "dedicated-server",
+    "reverse-engineering"
+  ],
+  "license": "MIT",
+  "author": "Kombuchelada",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kombuchelada/enshrouded-save.git"
+  },
+  "homepage": "https://github.com/Kombuchelada/enshrouded-save#readme",
+  "bugs": "https://github.com/Kombuchelada/enshrouded-save/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./names.json": "./data/names.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "enshrouded-save": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "prepublishOnly": "pnpm check"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "oxlint": "^1.90.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "packageManager": "pnpm@12.6.0"
+}
