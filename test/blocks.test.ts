@@ -20,7 +20,7 @@ const RUIN = 'aa000000-0000-4000-8000-000000000002';
 /** The altars of a save whose main altar's area holds `subBlocks`; with `ruin`, a second altar over a ruin. */
 function altarsOf(subBlocks: (number | Buffer)[], ruin = false) {
   const data = save([
-    ['world_metadata', metadata('My World 1', 1n)],
+    ['world_metadata', metadata('Long Night', 1n)],
     ['base00', base(HOME, 7000, 2800, 80, subBlocks)],
     ...(ruin ? [['base01', base(RUIN, 9000, 2800, 80, [CITYWALL, CITYWALL])] as [string, Buffer]] : []),
   ]);

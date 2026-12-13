@@ -1,0 +1,443 @@
+/* enshrouded-save site. One stylesheet for every page: the landing page links it as
+   "style.css", the format page as "../style.css".
+   The palette is Altarwatch's "Shroud": fog, mist, ash, and one warm accent, ember, kept for
+   the few things that should catch the eye. Meaning never rides on colour alone: links are
+   underlined, and the terminal's prompts are marked by "$" as well as colour. */
+
+@font-face {
+  font-family: Archivo;
+  src: url('fonts/archivo-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark light;
+  --fog: #262838;
+  --fog-deep: #1f2130;
+  --mist: #30334a;
+  --line: #43476a;
+  --line-soft: #363a55;
+  --ash: #c9cce0;
+  --ash-strong: #eef0fa;
+  --dusk: #8f94b5;
+  --ember: #f0a830;
+  --ember-text: #f6bd5c;
+  --link: #eef0fa;
+  --width: 68rem;
+  --measure: 42rem;
+  --mono: 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --fog: #eceef6;
+    --fog-deep: #f8f9fc;
+    --mist: #e1e4ef;
+    --line: #c3c7da;
+    --line-soft: #d6d9e6;
+    --ash: #33364a;
+    --ash-strong: #1b1d29;
+    --dusk: #5c6180;
+    --ember: #a86a00;
+    --ember-text: #8a5a00;
+    --link: #1b1d29;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--fog);
+  color: var(--ash);
+  font: 400 17px/1.6 Archivo, system-ui, sans-serif;
+  font-stretch: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--dusk);
+}
+
+a:hover {
+  text-decoration-color: var(--ember);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--ash-strong);
+  color: var(--fog);
+  border-radius: 6px;
+  z-index: 2;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.wrap {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ash-strong);
+  text-decoration: none;
+  font-weight: 700;
+  font-stretch: 88%;
+  font-size: 1.1rem;
+}
+
+.site-header nav ul {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.site-header nav a {
+  color: var(--ash);
+  font-size: 0.95rem;
+}
+
+/* Type */
+h1,
+h2,
+h3 {
+  color: var(--ash-strong);
+  line-height: 1.12;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+  font-weight: 760;
+  font-stretch: 74%;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-stretch: 84%;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  font-stretch: 92%;
+  margin: 1.8rem 0 0.4rem;
+}
+
+p,
+ul,
+ol,
+table,
+pre {
+  margin: 0 0 1rem;
+}
+
+p,
+li {
+  max-width: var(--measure);
+}
+
+code {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--mist);
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+}
+
+pre {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  background: var(--fog-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+pre code {
+  white-space: inherit;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prompt {
+  color: var(--ember-text);
+  font-weight: 700;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: var(--measure);
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.9rem 0.55rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+th {
+  color: var(--ash-strong);
+  font-weight: 650;
+}
+
+/* Landing page */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 1.5rem 3rem;
+  align-items: start;
+  padding: 4rem 0 3.5rem;
+}
+
+.intro .terminal {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ash-strong);
+  margin: 0;
+}
+
+.install {
+  margin-top: 1.5rem;
+}
+
+.install pre {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.install pre {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  padding-right: 2rem;
+}
+
+.install p {
+  font-size: 0.92rem;
+  color: var(--dusk);
+}
+
+.terminal {
+  margin: 0;
+  font-size: 0.85rem;
+  box-shadow: 0 1px 0 var(--line-soft);
+}
+
+.part {
+  padding: 3rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.reads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.4rem 2.5rem;
+  list-style: none;
+  padding: 0;
+  max-width: none;
+}
+
+.reads li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.reads b {
+  color: var(--ash-strong);
+  font-weight: 650;
+}
+
+.part pre {
+  width: fit-content;
+  min-width: min(100%, var(--measure));
+}
+
+.then {
+  margin-top: 2.5rem;
+}
+
+.faq h3:first-child {
+  margin-top: 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line-soft);
+  padding: 2rem 0 3rem;
+  font-size: 0.9rem;
+  color: var(--dusk);
+}
+
+.site-footer p {
+  max-width: none;
+}
+
+/* The format page */
+.doc {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 3rem;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.toc {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  font-size: 0.9rem;
+}
+
+.toc p {
+  color: var(--ash-strong);
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc li {
+  margin: 0.3rem 0;
+}
+
+.toc .sub {
+  padding-left: 0.9rem;
+}
+
+.toc a {
+  color: var(--ash);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.article h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin-bottom: 1.2rem;
+}
+
+.article h2 {
+  margin-top: 2.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.article h2,
+.article h3 {
+  scroll-margin-top: 1rem;
+}
+
+.article {
+  min-width: 0;
+}
+
+.article pre {
+  max-width: min(100%, var(--measure));
+}
+
+/* A wide table scrolls on its own rather than widening the page. */
+.article table {
+  display: block;
+  overflow-x: auto;
+}
+
+@media (max-width: 860px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.5rem 0;
+  }
+
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+
+  .toc {
+    position: static;
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  html {
+    font-size: 16px;
+  }
+
+  .site-header nav ul {
+    gap: 1rem;
+  }
+
+  .terminal {
+    font-size: 0.7rem;
+  }
+}

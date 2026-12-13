@@ -4,12 +4,18 @@
   "description": "Read Enshrouded world saves (world0.ksd): Flame Altars, villagers, placed objects and building blocks.",
   "keywords": [
     "enshrouded",
+    "enshrouded-server",
+    "dedicated-server",
     "save",
     "savegame",
+    "save-file",
+    "world0.ksd",
     "ksd",
     "voxel",
-    "dedicated-server",
-    "reverse-engineering"
+    "zstd",
+    "cli",
+    "reverse-engineering",
+    "game-modding"
   ],
   "license": "MIT",
   "author": "Kombuchelada",
@@ -17,8 +23,10 @@
     "type": "git",
     "url": "git+https://github.com/Kombuchelada/enshrouded-save.git"
   },
-  "homepage": "https://github.com/Kombuchelada/enshrouded-save#readme",
-  "bugs": "https://github.com/Kombuchelada/enshrouded-save/issues",
+  "homepage": "https://kombuchelada.github.io/enshrouded-save/",
+  "bugs": {
+    "url": "https://github.com/Kombuchelada/enshrouded-save/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -37,9 +45,10 @@
   "files": [
     "dist",
     "data",
-    "docs",
+    "docs/FORMAT.md",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -48,10 +57,15 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
-    "prepublishOnly": "pnpm check"
+    "prepublishOnly": "pnpm check",
+    "coverage": "vitest run --coverage"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@playwright/test": "1.64.1",
     "@types/node": "^26.6.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "marked": "^18.4.1",
     "oxlint": "^1.90.0",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"

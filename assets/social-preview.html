@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- The social preview (1280x640), rendered to docs/images/social-preview.png by
+     scripts/render-images.ts. The terminal lines are filled in from assets/cli-session.txt. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: Archivo;
+    src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+    background: #262838;
+    color: #c9cce0;
+    font-family: Archivo, sans-serif;
+    display: grid;
+    grid-template-columns: 500px 1fr;
+    gap: 48px;
+    padding: 84px 64px 84px 72px;
+    align-items: center;
+  }
+  .name { display: flex; align-items: center; gap: 6px; margin-left: -18px; }
+  .name img { width: 132px; height: 132px; flex: none; }
+  h1 { font-size: 58px; font-weight: 760; font-stretch: 78%; letter-spacing: -0.01em; color: #eef0fa; line-height: 1; }
+  .lead { margin-top: 44px; font-size: 34px; line-height: 1.25; font-weight: 600; color: #eef0fa; font-stretch: 92%; }
+  .small { margin-top: 26px; font-size: 22px; color: #8f94b5; line-height: 1.4; }
+  .term {
+    background: #1f2130;
+    border: 1.5px solid #43476a;
+    border-radius: 14px;
+    padding: 28px 30px;
+    font: 15px/1.6 'DejaVu Sans Mono', Menlo, monospace;
+    white-space: pre;
+    overflow: hidden;
+    color: #c9cce0;
+  }
+  .term .prompt { color: #f6bd5c; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="name"><img src="icon.svg" alt=""><h1>enshrouded&#8209;save</h1></div>
+    <p class="lead">Read Enshrouded world saves: Flame Altars, villagers, placed objects and building blocks.</p>
+    <p class="small">A library, a command line tool, and the save format written down. Node 24, MIT.</p>
+  </div>
+  <div class="term" id="term"></div>
+</body>
+</html>

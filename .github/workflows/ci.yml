@@ -1,17 +1,38 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - name: Coverage
+        run: |
+          pnpm coverage
+          jq -r '.total.lines | "Line coverage of src/: **\(.pct)%** (\(.covered) of \(.total) lines)"' \
+            coverage/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Package contents
+        run: pnpm pack --dry-run
+
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lint the workflows
+        uses: docker://rhysd/actionlint:latest
+        with:
+          args: -color

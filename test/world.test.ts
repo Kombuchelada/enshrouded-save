@@ -23,7 +23,7 @@ const NAMES: Names = {
 };
 
 const SAVE = save([
-  ['world_metadata', metadata('My World 1', 33n * 86_400n * 1_000_000_000n)],
+  ['world_metadata', metadata('Long Night', 33n * 86_400n * 1_000_000_000n)],
   ['base00', base(OUTPOST, 15921, 2925, 80)],
   ['base01', base(HOME, 7267, 2430, 320)],
   [
@@ -47,7 +47,7 @@ const SAVE = save([
 
 test('a save reads as its world: name, age, altars, villagers and placed objects', () => {
   expect(readWorld(SAVE, { names: NAMES })).toEqual({
-    name: 'My World 1',
+    name: 'Long Night',
     ageMs: 33 * 86_400_000,
     altars: [
       { id: HOME, section: 'base01', size: 160, x: 3714, z: 1295 },

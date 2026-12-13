@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- One voxel block, its faces split 2×2: a bright top, a light left face and a dim right
+       face, so it reads as a cube by brightness alone. -->
+  <rect width="256" height="256" rx="56" fill="#262838"/>
+  <path d="M128 58 188.6 93 128 128 67.4 93Z" fill="#F0A830"/>
+  <path d="M67.4 93 128 128v70L67.4 163Z" fill="#C9CCE0"/>
+  <path d="M128 128 188.6 93v70L128 198Z" fill="#8A8FB0"/>
+  <g fill="none" stroke="#262838" stroke-width="5" stroke-linecap="round">
+    <path d="M97.7 75.5 158.3 110.5M158.3 75.5 97.7 110.5"/>
+    <path d="M97.7 110.5v70M67.4 128 128 163"/>
+    <path d="M158.3 110.5v70M188.6 128 128 163"/>
+  </g>
+</svg>

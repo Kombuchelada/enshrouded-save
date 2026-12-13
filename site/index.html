@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>enshrouded-save: read Enshrouded world saves (world0.ksd)</title>
+    <meta name="description" content="A free, open-source library and command line tool that reads Enshrouded dedicated-server world saves (world0.ksd): Flame Altars, villagers, placed objects and building blocks. With the save format documented.">
+    <link rel="canonical" href="https://kombuchelada.github.io/enshrouded-save/">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#262838" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eceef6" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <link rel="apple-touch-icon" href="images/icon.png">
+    <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="enshrouded-save">
+    <meta property="og:title" content="enshrouded-save: read Enshrouded world saves">
+    <meta property="og:description" content="A library and command line tool for Enshrouded's world0.ksd: Flame Altars, villagers, placed objects and the building blocks players built. With the save format written down.">
+    <meta property="og:url" content="https://kombuchelada.github.io/enshrouded-save/">
+    <meta property="og:image" content="https://kombuchelada.github.io/enshrouded-save/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="The enshrouded-save icon, a voxel block, beside a terminal reading a world save: 15 Flame Altars, 17 villagers rescued, 1,736 objects placed">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="enshrouded-save: read Enshrouded world saves">
+    <meta name="twitter:description" content="A library and command line tool for Enshrouded's world0.ksd: Flame Altars, villagers, placed objects and the building blocks players built.">
+    <meta name="twitter:image" content="https://kombuchelada.github.io/enshrouded-save/images/social-preview.png">
+    <meta name="twitter:image:alt" content="The enshrouded-save icon, a voxel block, beside a terminal reading a world save: 15 Flame Altars, 17 villagers rescued, 1,736 objects placed">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "enshrouded-save",
+        "description": "A TypeScript library and command line tool that reads Enshrouded world saves (world0.ksd): Flame Altars and their build areas, villagers rescued, objects placed, and building blocks, with the save format documented.",
+        "url": "https://kombuchelada.github.io/enshrouded-save/",
+        "codeRepository": "https://github.com/Kombuchelada/enshrouded-save",
+        "programmingLanguage": "TypeScript",
+        "runtimePlatform": "Node.js 24 or later",
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://kombuchelada.github.io/enshrouded-save/images/social-preview.png",
+        "isAccessibleForFree": true,
+        "sameAs": ["https://www.npmjs.com/package/enshrouded-save"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where is the save on an Enshrouded dedicated server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the server's savegame folder, as world0.ksd (saveDirectory in enshrouded_server.json can move it). In the mornedhels/enshrouded-server image that is server/savegame/ under the mounted folder, with zipped backups in server/backups/. In the jsknnr/enshrouded-server image it is the savegame volume itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does enshrouded-save change my save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It only reads the file, so it's safe to point at a live server's save. If the server is writing it at that moment, the read can fail; run it again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does \"blocks built\" compare two saves instead of counting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because an altar's area also holds the ruins the world generated there, and the save marks no difference between a ruined wall and one a player built. A single save can only say how many blocks are in the area. Two saves say what changed, and ruins that were already there cancel out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which game version does it read?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It was worked out and tested on dedicated-server saves from December 2026 (Steam build 27235125). A world hosted from the game itself, rather than a dedicated server, hasn't been tried."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What doesn't it read?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Where placed objects stand, what's in chests, the terrain's shape beyond which material each voxel is, and the sections no one has looked into yet. The format page lists each part and how well it's understood."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- Shared header: format.template.html has a copy with its paths prefixed by ../ -->
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="./">
+          <img src="images/icon.svg" width="34" height="34" alt="">
+          <span>enshrouded-save</span>
+        </a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="format/">The format</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <section class="intro" aria-labelledby="title">
+          <h1 id="title">Read Enshrouded world saves.</h1>
+          <div>
+            <p class="lead">A library and a command line tool for <code>world0.ksd</code>, the file an Enshrouded dedicated server keeps its world in: its Flame Altars, the villagers you've rescued, every object players placed, and the building blocks they built.</p>
+            <div class="install" id="install">
+              <pre><code><span class="prompt">$</span> npx enshrouded-save world0.ksd</code></pre>
+              <p>Node 24 or later. No other dependencies. Or <code>npm install enshrouded-save</code> for the library.</p>
+            </div>
+          </div>
+          <!-- The session is filled in from assets/cli-session.txt by scripts/build-site.ts. -->
+          <pre class="terminal" aria-label="enshrouded-save run on a world save"><!-- session --></pre>
+        </section>
+
+        <section class="part" aria-labelledby="reads">
+          <h2 id="reads">What it reads</h2>
+          <ul class="reads">
+            <li><b>The world</b>: its name and how long it has run, by the game's clock.</li>
+            <li><b>Flame Altars</b>: each one's position, the size of its build area, and the building blocks in it, by kind.</li>
+            <li><b>Villagers</b> rescued, by role, or by name where the game gives them one.</li>
+            <li><b>Placed objects</b>: every kind of furniture, station, light and decoration players placed, with counts.</li>
+            <li><b>Blocks built</b> between two saves: blocks added less blocks taken down, by kind.</li>
+            <li><b>Backup zips</b>, as most dedicated-server images make them. It reads; it never writes a save.</li>
+          </ul>
+        </section>
+
+        <section class="part" aria-labelledby="cli">
+          <div>
+            <h2 id="cli">The command line</h2>
+            <pre><code>enshrouded-save &lt;save&gt;                 the world at a glance
+enshrouded-save altars &lt;save&gt;          each Flame Altar
+enshrouded-save placed &lt;save&gt;          every kind of object placed
+enshrouded-save built &lt;older&gt; &lt;newer&gt;  blocks built between two saves
+enshrouded-save sections &lt;save&gt;        the save's sections</code></pre>
+            <p>A save is a <code>world0.ksd</code>, or a backup <code>.zip</code> with one inside. Add <code>--json</code> to any command for JSON.</p>
+          </div>
+          <div class="then">
+            <h2 id="library">The library</h2>
+            <pre><code>import { readFile } from 'node:fs/promises';
+import { readWorld } from 'enshrouded-save';
+
+const world = readWorld(await readFile('world0.ksd'), { blocks: true });
+world.altars;   // [{ id, size: 160, x: 3714, z: 1295, blocks: { … } }, …]
+world.villagers; // ['Alchemist', 'Bard', …]
+world.placed;    // { total: 1736, items: [{ name, group, count }, …] }</code></pre>
+            <p>Types are included. The <a href="https://github.com/Kombuchelada/enshrouded-save#the-library">README</a> lists every export.</p>
+          </div>
+        </section>
+
+        <section class="part" aria-labelledby="blocks">
+          <h2 id="blocks">Blocks built, not blocks standing</h2>
+          <p>An altar's build area also holds the ruins the world generated there, and the save doesn't say which blocks are whose. One world's altar areas held 2.8 million building blocks, ruins and players' work together. So enshrouded-save counts change: blocks added less blocks taken down since each altar area was first seen, matched by the altar's guid. Ruins that were already there cancel out.</p>
+        </section>
+
+        <section class="part" aria-labelledby="format">
+          <h2 id="format">The format, written down</h2>
+          <p>Keen Games doesn't document <code>world0.ksd</code>. Everything here was worked out from real saves, backups taken hours apart, and controlled experiments in a live world, such as placing a single block and diffing the saves. <a href="format/">The format page</a> documents the container, the altars' voxels, the entity records and the names, and says how well each part is understood.</p>
+        </section>
+
+        <section class="part faq" aria-labelledby="faq">
+          <h2 id="faq">FAQ</h2>
+          <h3>Where is the save on an Enshrouded dedicated server?</h3>
+          <p>In the server's <code>savegame</code> folder, as <code>world0.ksd</code> (<code>saveDirectory</code> in <code>enshrouded_server.json</code> can move it). In the mornedhels/enshrouded-server image that is <code>server/savegame/</code> under the mounted folder, with zipped backups in <code>server/backups/</code>. In the jsknnr/enshrouded-server image it is the savegame volume itself.</p>
+          <h3>Does enshrouded-save change my save?</h3>
+          <p>No. It only reads the file, so it's safe to point at a live server's save. If the server is writing it at that moment, the read can fail; run it again.</p>
+          <h3>Why does "blocks built" compare two saves instead of counting?</h3>
+          <p>Because an altar's area also holds the ruins the world generated there, and the save marks no difference between a ruined wall and one a player built. A single save can only say how many blocks are in the area. Two saves say what changed, and ruins that were already there cancel out.</p>
+          <h3>Which game version does it read?</h3>
+          <p>It was worked out and tested on dedicated-server saves from December 2026 (Steam build 27235125). A world hosted from the game itself, rather than a dedicated server, hasn't been tried.</p>
+          <h3>What doesn't it read?</h3>
+          <p>Where placed objects stand, what's in chests, the terrain's shape beyond which material each voxel is, and the sections no one has looked into yet. <a href="format/">The format page</a> lists each part and how well it's understood.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>enshrouded-save is MIT-licensed. Source, issues and releases on <a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a>; the package on <a href="https://www.npmjs.com/package/enshrouded-save">npm</a>. It powers <a href="https://github.com/Kombuchelada/altarwatch">Altarwatch</a>, a status page for Enshrouded servers.</p>
+        <p>Enshrouded is a trademark of Keen Games GmbH. This project is not made or endorsed by Keen Games.</p>
+      </div>
+    </footer>
+  </body>
+</html>
