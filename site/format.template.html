@@ -9,12 +9,13 @@
     <meta name="description" content="How Enshrouded's world0.ksd is laid out: the container and its zstd blocks, the directory of sections, Flame Altars and their voxels, placed objects, and the names. Worked out from real saves and experiments.">
     <link rel="canonical" href="https://kombuchelada.github.io/enshrouded-save/format/">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#262838" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#eceef6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131619" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#e7eaee" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/svg+xml" href="../images/icon.svg">
     <link rel="icon" type="image/png" href="../images/icon.png">
-    <link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="preload" href="../kit/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../kit/kombuchelada.css">
+    <link rel="stylesheet" href="../site.css">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="enshrouded-save">
     <meta property="og:title" content="The Enshrouded world save format (world0.ksd)">
@@ -25,41 +26,30 @@
     <meta name="twitter:image" content="https://kombuchelada.github.io/enshrouded-save/images/social-preview.png">
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap header-row">
-        <a class="brand" href="../">
-          <img src="../images/icon.svg" width="34" height="34" alt="">
-          <span>enshrouded-save</span>
-        </a>
-        <nav aria-label="Sections">
-          <ul>
-            <li><a href="../#install">Install</a></li>
-            <li><a href="./" aria-current="page">The format</a></li>
-            <li><a href="../#faq">FAQ</a></li>
-            <li><a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main id="main" class="wrap doc">
+    <a class="k-skip" href="#main">Skip to content</a>
+    <header class="k-family"><div class="k-wrap"><a class="k-mark" href="https://kombuchelada.github.io/">Kombuchelada</a>
+      <nav aria-label="Kombuchelada"><a class="k-hide-m" href="https://kombuchelada.github.io/#projects">All projects</a><a href="https://kombuchelada.github.io/#help">Get help</a><a href="https://ko-fi.com/captain_dan">Support on Ko-fi</a></nav></div></header>
+    <header class="k-pbar"><div class="k-wrap"><a class="k-pname" href="../"><img src="../images/icon.svg" width="30" height="30" alt="">enshrouded-save</a>
+      <nav aria-label="enshrouded-save"><a href="../#install">Install</a><a href="./" aria-current="page">The format</a><a href="../#faq">FAQ</a><a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a></nav></div></header>
+    <main id="main" class="k-wrap doc">
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <!-- toc -->
       </nav>
-      <article class="article">
+      <article class="k-prose">
         <!-- content -->
         <p><a href="https://github.com/Kombuchelada/enshrouded-save/blob/main/docs/FORMAT.md">This page on GitHub</a>, where corrections are welcome.</p>
       </article>
     </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>Questions or a bug? <a href="https://kombuchelada.github.io">Help and my other projects</a>. Find it useful? <a href="https://ko-fi.com/captain_dan">Support this project on Ko-fi</a>.</p>
-        <p>Visits are counted anonymously with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, without cookies.</p>
+    <footer class="k-foot"><div class="k-wrap">
+      <div><strong>Kombuchelada</strong><br>enshrouded-save is one of a dozen small, free tools.</div>
+      <div class="k-links"><a href="https://github.com/Kombuchelada/kombuchelada.github.io/discussions">Ask a question</a><a href="https://github.com/Kombuchelada/enshrouded-save/issues/new/choose">Report a bug</a><a href="https://ko-fi.com/captain_dan">Support on Ko-fi</a><a href="https://kombuchelada.github.io/">All projects</a></div>
+      <div class="k-notes">
         <p>enshrouded-save is MIT-licensed. Source, issues and releases, with the package, on <a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a>.</p>
         <p>Enshrouded is a trademark of Keen Games GmbH. This project is not made or endorsed by Keen Games.</p>
+        <p>Visits are counted anonymously with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, without cookies.</p>
       </div>
-    </footer>
+    </div></footer>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db69011cd27e475a91346038a0aadecf"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
