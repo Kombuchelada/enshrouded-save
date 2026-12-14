@@ -3,3 +3,6 @@ contact_links:
   - name: The save format
     url: https://kombuchelada.github.io/enshrouded-save/format/
     about: What's understood about world0.ksd, and how well. Worth a look before reporting.
+  - name: Ask a question
+    url: https://github.com/Kombuchelada/kombuchelada.github.io/discussions
+    about: Questions, ideas and "is this supposed to happen?" go here. One forum covers all my projects.

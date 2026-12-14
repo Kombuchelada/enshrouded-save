@@ -210,6 +210,14 @@ npm publishing is switched on, the same run publishes it to npm with provenance.
 Enshrouded is a trademark of Keen Games GmbH. This project is not made or endorsed by Keen
 Games. The names in `data/names.json` come from the game's data and are Keen Games'.
 
+## Support
+
+- **Questions and ideas:** ask in [Discussions](https://github.com/Kombuchelada/kombuchelada.github.io/discussions), one forum for all my projects.
+- **Bugs:** [open an issue](https://github.com/Kombuchelada/enshrouded-save/issues/new/choose).
+- **No GitHub account:** [other ways to reach me](https://kombuchelada.github.io/#help).
+
+If enshrouded-save is useful to you, you can [support my work on Ko-fi](https://ko-fi.com/captain_dan).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
