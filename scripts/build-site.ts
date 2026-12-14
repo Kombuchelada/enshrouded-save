@@ -1,7 +1,7 @@
 // Assembles the project site (https://kombuchelada.github.io/enshrouded-save/) into a static
 // directory: site/ as it is, the landing page's terminal filled in from assets/cli-session.txt,
 // docs/FORMAT.md rendered into site/format.template.html as format/index.html, and the images
-// and the font it uses.
+// it uses. The font comes with the Kombuchelada kit in site/kit/.
 //
 //   node scripts/build-site.ts [out-dir]   default: build/site, which is cleared first
 //
@@ -61,19 +61,17 @@ const marked = new Marked({
     },
   },
 });
-const content = await marked.parse(readFileSync(join(root, 'docs/FORMAT.md'), 'utf8'));
+// Each table sits in a box that scrolls sideways, so a wide one doesn't widen the page.
+const content = (await marked.parse(readFileSync(join(root, 'docs/FORMAT.md'), 'utf8')))
+  .replaceAll('<table>', '<div class="table-scroll"><table>')
+  .replaceAll('</table>', '</table></div>');
 const toc = `<ol>\n${headings.map((h) => `<li${h.depth === 3 ? ' class="sub"' : ''}><a href="#${h.id}">${h.text}</a></li>`).join('\n')}\n</ol>`;
 const template = readFileSync(join(root, 'site/format.template.html'), 'utf8');
 writeFileSync(join(out, 'format/index.html'), template.replace(/<!-- The format page:[\s\S]*?-->\n/, '').replace('<!-- toc -->', toc).replace('<!-- content -->', content));
 
-// Images and the font.
+// Images.
 mkdirSync(join(out, 'images'));
-mkdirSync(join(out, 'fonts'));
 for (const image of ['icon.png', 'social-preview.png']) cpSync(join(root, 'docs/images', image), join(out, 'images', image));
 cpSync(join(root, 'assets/icon.svg'), join(out, 'images/icon.svg'));
-cpSync(
-  join(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'),
-  join(out, 'fonts/archivo-latin-wdth-normal.woff2'),
-);
 
 console.log(`Site written to ${out}`);

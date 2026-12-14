@@ -1,0 +1,49 @@
+/* enshrouded-save's additions to the Kombuchelada kit (kit/kombuchelada.css, never edited here).
+   Linked from every page after the kit: "site.css" on the landing page, "../site.css" on the
+   format page. Only kit tokens, so dark mode follows the kit. */
+
+/* The amber of the voxel block icon. It only paints the rating plate's top band. */
+:root { --accent: #e8a33c; }
+
+/* A shell prompt: "$" in bold, so it doesn't rely on colour. */
+.prompt { font-weight: 800; color: var(--ink); }
+
+/* The hero's install commands: two lines, so a pre rather than the kit's one-line .k-cmd code. */
+.k-cmd.install pre { width: fit-content; max-width: 100%; margin: 0; font-size: .92rem; }
+.k-cmd.install pre code { display: block; padding: 0; white-space: inherit; overflow: visible; }
+
+/* The terminal, the product visual: a pre on the visual's plate, no second frame. */
+.session pre.terminal { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: .86rem; color: var(--text-2); }
+
+/* Code blocks in sections size to their code, at least a measure wide. */
+.k-sec > pre { width: fit-content; min-width: min(100%, var(--measure)); max-width: 100%; }
+
+/* Two short sections side by side. */
+.k-split > section > h2 { margin: 0 0 .6rem; }
+.k-split > section > p { color: var(--text-2); }
+
+/* The format page: a contents panel beside the long-form column. */
+.doc { display: grid; grid-template-columns: 14rem minmax(0, 44rem); gap: 3.5rem; align-items: start; }
+.toc { position: sticky; top: 1.5rem; margin-top: 3rem; background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; font-size: .92rem; }
+.toc p { margin: 0 0 .5rem; font-weight: 700; font-stretch: 105%; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: .3rem 0; }
+.toc .sub { padding-left: .9rem; }
+.toc a { text-decoration: none; color: var(--text-2); }
+.toc a:hover { text-decoration: underline; color: var(--ink); }
+.k-prose { min-width: 0; }
+.k-prose h2, .k-prose h3 { scroll-margin-top: 1rem; }
+/* scripts/build-site.ts wraps each table so a wide one scrolls on its own. */
+.table-scroll { overflow-x: auto; margin: 0 0 1.5rem; }
+.table-scroll table { margin: 0; }
+
+@media (max-width: 900px) {
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { position: static; margin-top: 2rem; }
+}
+
+@media (max-width: 760px) {
+  .session pre.terminal { font-size: .7rem; }
+  /* A long name on a phone's plate: one line, not broken at its hyphen. */
+  .k-plate-head .k-n { font-size: 1.3rem; }
+}

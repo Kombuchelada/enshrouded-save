@@ -22,6 +22,8 @@ docs/adr/              design records
 docs/RELEASING.md      how releases are cut
 assets/                the icon, the social preview's HTML, the CLI session the images show
 site/                  the project site; scripts/build-site.ts assembles it with FORMAT.md
+site/kit/              the shared Kombuchelada design kit, copied from kombuchelada.github.io by its
+                       scripts/sync-kit.sh; never edited here. site/site.css holds this site's additions
 scripts/               build-names.py, build-site.ts, render-images.ts, release-notes.sh
 .github/workflows/     ci.yml (checks), release.yml (v* tags), pages.yml (the site)
 CHANGELOG.md           user-visible changes; release notes come from here
