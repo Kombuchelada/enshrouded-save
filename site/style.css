@@ -247,9 +247,11 @@ th {
   padding: 4rem 0 3.5rem;
 }
 
-.intro .terminal {
+/* A figure carries the terminal's label: aria-label isn't allowed on a bare <pre>. */
+.intro .session {
   grid-column: 1 / -1;
-  margin-top: 1.5rem;
+  margin: 1.5rem 0 0;
+  min-width: 0;
 }
 
 .lead {
