@@ -48,6 +48,7 @@ export function metadata(name: string, ageNs: bigint): Buffer {
 export const CITYWALL = 0x82;
 export const WOOD = 0x8f;
 export const materialGuid = (id: number) => `a1d0c9b8-0000-4000-8000-0000000000${id.toString(16)}`;
+const MATERIALS = { [CITYWALL]: materialGuid(CITYWALL), [WOOD]: materialGuid(WOOD) };
 
 /**
  * A base section: its guid at 0x0e, its build area in voxels (0.5 m) at 0x1e,
@@ -55,13 +56,13 @@ export const materialGuid = (id: number) => `a1d0c9b8-0000-4000-8000-0000000000$
  * sub-blocks from 0x103b, each a material id (all 512 voxels) or a mixed
  * payload. Sub-blocks not given are air.
  */
-export function base(guid: string, x: number, z: number, voxels: number, subBlocks: (number | Buffer)[] = []): Buffer {
+export function base(guid: string, x: number, z: number, voxels: number, subBlocks: (number | Buffer)[] = [], materials: Record<number, string> = MATERIALS): Buffer {
   const b = Buffer.alloc(0x103b);
   Buffer.from('S2BH').copy(b);
   b.writeUInt16LE(2, 8);
   guidBytes(guid).copy(b, 0x0e);
   [x, 1500, z, x + voxels, 1500 + voxels, z + voxels].forEach((v, i) => b.writeUInt32LE(v, 0x1e + 4 * i));
-  for (const id of [CITYWALL, WOOD]) guidBytes(materialGuid(id)).copy(b, 0x4b + 16 * (id - 1));
+  for (const [id, material] of Object.entries(materials)) guidBytes(material).copy(b, 0x4b + 16 * (Number(id) - 1));
   const blocks = Array.from({ length: 64 }, (_, i) => {
     const s = subBlocks[i] ?? 0;
     return typeof s === 'number' ? Buffer.from([s]) : Buffer.concat([Buffer.from([0xc0 | (s.length >> 8), s.length & 0xff]), s]);

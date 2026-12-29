@@ -9,6 +9,10 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+### Added
+
+- The [world viewer](https://kombuchelada.github.io/enshrouded-save/viewer/): drop a save on a web page to see its Flame Altars on a map, its villagers, what's placed, and what was built since an older save. The save stays in your browser.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added

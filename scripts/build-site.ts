@@ -1,7 +1,8 @@
 // Assembles the project site (https://kombuchelada.github.io/enshrouded-save/) into a static
 // directory: site/ as it is, the landing page's terminal filled in from assets/cli-session.txt,
 // docs/FORMAT.md rendered into site/format.template.html as format/index.html, and the images
-// it uses. The font comes with the Kombuchelada kit in site/kit/.
+// it uses. The world viewer's code (viewer/) is bundled into viewer/viewer.js, with an example
+// world beside it. The font comes with the Kombuchelada kit in site/kit/.
 //
 //   node scripts/build-site.ts [out-dir]   default: build/site, which is cleared first
 //
@@ -11,6 +12,8 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Marked, type Tokens } from 'marked';
+import { bundleViewer } from './bundle-viewer.ts';
+import { exampleWorld } from './example-world.ts';
 
 const root = join(import.meta.dirname, '..');
 const out = resolve(process.argv[2] ?? join(root, 'build/site'));
@@ -68,6 +71,13 @@ const content = (await marked.parse(readFileSync(join(root, 'docs/FORMAT.md'), '
 const toc = `<ol>\n${headings.map((h) => `<li${h.depth === 3 ? ' class="sub"' : ''}><a href="#${h.id}">${h.text}</a></li>`).join('\n')}\n</ol>`;
 const template = readFileSync(join(root, 'site/format.template.html'), 'utf8');
 writeFileSync(join(out, 'format/index.html'), template.replace(/<!-- The format page:[\s\S]*?-->\n/, '').replace('<!-- toc -->', toc).replace('<!-- content -->', content));
+
+// The world viewer.
+await bundleViewer(join(out, 'viewer/viewer.js'));
+const example = exampleWorld();
+mkdirSync(join(out, 'viewer/example'));
+writeFileSync(join(out, 'viewer/example/world0.ksd'), example.newer);
+writeFileSync(join(out, 'viewer/example/world0-older.ksd'), example.older);
 
 // Images.
 mkdirSync(join(out, 'images'));

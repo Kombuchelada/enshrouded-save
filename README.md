@@ -33,6 +33,11 @@ says how well each part is understood. More at
 It powers [Altarwatch](https://github.com/Kombuchelada/altarwatch), a status page for
 Enshrouded servers.
 
+**Just want to see your world?** Drop your save on the
+[world viewer](https://kombuchelada.github.io/enshrouded-save/viewer/): your Flame Altars on a
+map, your villagers, and what you've placed and built. There's nothing to install, and the save
+never leaves your browser.
+
 ## What it reads
 
 - **The world**: its name and how long it has run, by the game's clock.
@@ -163,8 +168,7 @@ out ([ADR 0001](docs/adr/0001-blocks-built-is-net-change.md)).
 
 **Which game version does it read?**
 It was worked out and tested on dedicated-server saves from December 2026 (Steam build
-27235125). A world hosted from the game itself, rather than a dedicated server, hasn't been
-tried.
+27235125). A small world hosted from the game itself read fine too.
 
 **What doesn't it read?**
 Where placed objects stand, what's in chests, the terrain's shape beyond which material each
@@ -188,7 +192,8 @@ Node 24 and pnpm.
 pnpm install
 pnpm check                      # lint, types, tests, build
 pnpm coverage                   # the tests with line coverage
-node scripts/build-site.ts      # the project site, into build/site
+node scripts/build-site.ts      # the project site and the world viewer, into build/site
+pnpm test:ui                    # the viewer in a browser
 node scripts/render-images.ts   # the icon, the social preview and the terminal images
 ```
 

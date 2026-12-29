@@ -20,6 +20,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Site, and the world viewer in a browser
+        run: pnpm test:ui
       - name: Coverage
         run: |
           pnpm coverage
