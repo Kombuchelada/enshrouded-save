@@ -81,7 +81,7 @@
             "name": "Which game version does it read?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It was worked out and tested on dedicated-server saves from December 2026 (Steam build 27235125). A world hosted from the game itself, rather than a dedicated server, hasn't been tried."
+              "text": "It was worked out and tested on dedicated-server saves from December 2026 (Steam build 27235125). A small world hosted from the game itself read fine too."
             }
           },
           {
@@ -102,7 +102,7 @@
       <nav aria-label="Kombuchelada"><a class="k-hide-m" href="https://kombuchelada.github.io/#projects">All projects</a><a href="https://kombuchelada.github.io/#help">Get help</a><a href="https://ko-fi.com/captain_dan">Support on Ko-fi</a></nav></div></header>
     <!-- Project bar: format.template.html has a copy with its paths prefixed by ../ -->
     <header class="k-pbar"><div class="k-wrap"><a class="k-pname" href="./"><img src="images/icon.svg" width="30" height="30" alt="">enshrouded-save</a>
-      <nav aria-label="enshrouded-save"><a href="#install">Install</a><a href="format/">The format</a><a href="#faq">FAQ</a><a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a></nav></div></header>
+      <nav aria-label="enshrouded-save"><a href="viewer/">World viewer</a><a href="#install">Install</a><a href="format/">The format</a><a href="#faq">FAQ</a><a href="https://github.com/Kombuchelada/enshrouded-save">GitHub</a></nav></div></header>
 
     <main id="main" class="k-wrap">
       <section class="k-hero" aria-labelledby="title">
@@ -110,7 +110,8 @@
           <h1 id="title">Read Enshrouded world saves.</h1>
           <p class="k-lede">A library and a command line tool for <code>world0.ksd</code>, the file an Enshrouded dedicated server keeps its world in: its Flame Altars, the villagers you've rescued, every object players placed, and the building blocks they built.</p>
           <div class="k-actions">
-            <a class="k-btn k-primary" href="https://github.com/Kombuchelada/enshrouded-save/releases/latest">Download the package<small>From the latest release</small></a>
+            <a class="k-btn k-primary" href="viewer/">Open your world<small>In your browser, nothing to install</small></a>
+            <a class="k-btn" href="https://github.com/Kombuchelada/enshrouded-save/releases/latest">Download the package<small>From the latest release</small></a>
             <a class="k-btn" href="format/">Read the format</a>
           </div>
           <div class="k-cmd install" id="install">
@@ -188,7 +189,7 @@ world.placed;    // { total: 1736, items: [{ name, group, count }, …] }</code>
           <details open><summary>Where is the save on an Enshrouded dedicated server?</summary><p>In the server's <code>savegame</code> folder, as <code>world0.ksd</code> (<code>saveDirectory</code> in <code>enshrouded_server.json</code> can move it). In the mornedhels/enshrouded-server image that is <code>server/savegame/</code> under the mounted folder, with zipped backups in <code>server/backups/</code>. In the jsknnr/enshrouded-server image it is the savegame volume itself.</p></details>
           <details><summary>Does enshrouded-save change my save?</summary><p>No. It only reads the file, so it's safe to point at a live server's save. If the server is writing it at that moment, the read can fail; run it again.</p></details>
           <details><summary>Why does "blocks built" compare two saves instead of counting?</summary><p>Because an altar's area also holds the ruins the world generated there, and the save marks no difference between a ruined wall and one a player built. A single save can only say how many blocks are in the area. Two saves say what changed, and ruins that were already there cancel out.</p></details>
-          <details><summary>Which game version does it read?</summary><p>It was worked out and tested on dedicated-server saves from December 2026 (Steam build 27235125). A world hosted from the game itself, rather than a dedicated server, hasn't been tried.</p></details>
+          <details><summary>Which game version does it read?</summary><p>It was worked out and tested on dedicated-server saves from December 2026 (Steam build 27235125). A small world hosted from the game itself read fine too.</p></details>
           <details><summary>What doesn't it read?</summary><p>Where placed objects stand, what's in chests, the terrain's shape beyond which material each voxel is, and the sections no one has looked into yet. <a href="format/">The format page</a> lists each part and how well it's understood.</p></details>
         </div>
       </section>

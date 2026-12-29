@@ -4,3 +4,5 @@ dist/
 __pycache__/
 coverage/
 build/
+test-results/
+playwright-report/

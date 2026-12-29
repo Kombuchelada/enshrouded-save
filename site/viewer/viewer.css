@@ -1,0 +1,66 @@
+/* The world viewer. Only the kit's tokens, so dark mode follows it. Nothing here is told by hue:
+   marked things fill in, blocks taken down are hollow bars with a minus sign. */
+
+[hidden] { display: none !important; }
+
+.viewer-status { margin: 1.5rem 0 0; padding: .8rem 1.1rem; background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; font-weight: 600; }
+.viewer-status.is-problem { border: 2px solid var(--ink); border-left-width: 10px; }
+
+.opening { padding: 3.5rem 0 3rem; }
+.opening .k-lede { max-width: 40rem; }
+.dropzone { background: var(--plate); border: 2px dashed var(--plate-edge); border-radius: 6px; padding: 3rem 2rem; }
+.dropzone p { margin: 0 0 1.5rem; color: var(--text-2); }
+.dropzone .dropzone-title { margin: 0 0 .35rem; font-size: 1.5rem; font-weight: 760; font-stretch: 108%; color: var(--ink); }
+.is-dragging .dropzone { border-style: solid; border-width: 5px; padding: calc(3rem - 3px) calc(2rem - 3px); }
+.has-world.is-dragging #viewer { outline: 5px solid var(--ink); outline-offset: 12px; border-radius: 2px; }
+
+.world-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; padding: 3rem 0 0; }
+.world-head .k-h1 { margin-bottom: .6rem; max-width: none; overflow-wrap: anywhere; }
+.world-head .k-h1:focus { outline: 0; }
+.world-head .k-btn { flex: none; }
+.tallies { margin: 0 0 3.5rem; }
+.k-cells.tallies b { font-size: 2.1rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.altars { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: start; margin-top: 1.25rem; }
+.map { margin: 0; }
+.map-plot { position: relative; background: var(--plate); border: 2px solid var(--plate-edge); border-radius: 6px; }
+.map-plot svg { display: block; width: 100%; }
+.map-grid { fill: none; stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map-altar { fill: var(--graphite); stroke: var(--plate); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.map-altar.is-marked { fill: var(--ink); stroke: var(--ink); stroke-width: 7; }
+.map-hit { fill: transparent; }
+.map-hit:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.map-tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); background: var(--ink); color: var(--on-ink); padding: .2rem .6rem; border-radius: 4px; font-size: .88rem; font-weight: 650; white-space: nowrap; pointer-events: none; }
+.map-ruler { display: flex; align-items: center; gap: .6rem; margin-top: .7rem; font-size: .85rem; color: var(--graphite); }
+.map-ruler-bar { height: 7px; border: 2px solid var(--graphite); border-top: 0; }
+.altars table { font-size: .92rem; }
+.altars th, .altars td { padding: .45rem .75rem; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.is-marked td { font-weight: 750; background: var(--paper); }
+.altars .table-scroll { margin: 0; }
+
+.ranked { list-style: none; margin: 1.25rem 0; padding: 0; columns: 2; column-gap: 3rem; }
+.ranked li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1rem; padding: .4rem 0; break-inside: avoid; }
+.ranked-name small { margin-left: .5rem; color: var(--graphite); }
+.ranked-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ranked-track { grid-column: 1 / -1; height: 6px; }
+.bar { display: block; height: 100%; min-width: 3px; background: var(--ink); border-radius: 0 3px 3px 0; }
+.bar.is-less { background: none; border: 1.5px solid var(--ink); }
+
+.search { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.search label { font-weight: 650; }
+.search input { font: inherit; color: var(--ink); background: var(--plate); border: 2px solid var(--plate-edge); border-radius: 4px; padding: .5rem .75rem; width: min(100%, 20rem); }
+.villagers { columns: 3; column-gap: 2rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+.villagers li { padding: .3rem 0; break-inside: avoid; }
+
+@media (max-width: 900px) {
+  .altars { grid-template-columns: minmax(0, 1fr); }
+  .villagers { columns: 2; }
+}
+@media (max-width: 760px) {
+  .opening { padding: 2rem 0; }
+  .dropzone { padding: 1.5rem 1.1rem; }
+  .is-dragging .dropzone { padding: calc(1.5rem - 3px) calc(1.1rem - 3px); }
+  .world-head { flex-direction: column; gap: 0; padding: 1.75rem 0 1.5rem; }
+  .ranked, .villagers { columns: 1; }
+}

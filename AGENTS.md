@@ -14,7 +14,7 @@ pnpm check                 # oxlint, tsc, vitest, tsc build
 pnpm coverage              # tests with coverage of src/
 pnpm pack --dry-run        # what the package ships
 actionlint                 # the workflows
-node scripts/build-site.ts # the site still builds
+pnpm test:ui               # builds the site, then the world viewer in a browser
 ```
 
 The source runs under Node's type stripping: erasable TypeScript only (no enums, namespaces or
@@ -33,7 +33,11 @@ parameter properties), and relative imports name the `.ts` file.
   Never present a single save's block count as what players built.
 - **data/names.json** comes only from `scripts/build-names.py`. kfc-parser is run as a tool;
   none of its code goes into this repository ([0003](docs/adr/0003-names-from-the-client.md)).
-- No runtime dependencies.
+- No runtime dependencies. The viewer's are dev dependencies, bundled into the site only.
+- **A save dropped on the world viewer never leaves the browser.** The page's
+  Content-Security-Policy enforces it; don't widen `connect-src`. The viewer (`viewer/`) bundles
+  `src/` itself ([0005](docs/adr/0005-the-viewer-runs-the-library.md)), so format code goes in
+  `src/`, never there.
 - `site/kit/` is a copy of the shared Kombuchelada design kit, synced by `scripts/sync-kit.sh` in
   `kombuchelada.github.io`. Never edit it here; this site's own styles go in `site/site.css`.
 - Saves are read, never written.

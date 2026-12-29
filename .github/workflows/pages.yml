@@ -7,7 +7,15 @@ on:
       - site/**
       - docs/**
       - assets/**
+      # The world viewer bundles the library, and its example comes from the tests' builder.
+      - viewer/**
+      - src/**
+      - data/**
+      - test/build.ts
       - scripts/build-site.ts
+      - scripts/bundle-viewer.ts
+      - scripts/example-world.ts
+      - pnpm-lock.yaml
       - .github/workflows/pages.yml
   workflow_dispatch:
 
